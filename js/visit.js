@@ -10,7 +10,7 @@ function localStorageRead(name, defau = null) {
 }
 
 // 获取访问者IP
-async function getVistrerIP() {
+async function getVisitorIP() {
     try {
         const req = await fetch("https://api.ipify.org?format=json");
         if (!req.ok) {
@@ -19,13 +19,13 @@ async function getVistrerIP() {
         const dat = await req.json();
         return dat.ip;
     } catch (err) {
-        console.error("getVisiterIP", err);
+        // console.error("getVisitorIP", err);
         return err.message;
     }
 }
 
-// 获取访问者UserAgent
-function getVisiterUA() {
+// 获取访问者UA
+function getVisitorUA() {
     return window.navigator.userAgent;
 }
 
@@ -60,28 +60,26 @@ async function yhSendMsg(token, recvId, recvType, contentType, text) {
     }
 }
 
-// 向云湖账号发送信息
+// 发送信息
 function sendVisit() {
     const visitLocation = window.location.href;
-    if (visitLocation.includes("file:///")) {
-        console.log("不发送, 因为地址栏包含file:///");
-    } if (visitLocation.includes("127.0.0.1")) {
-        console.log("不发送, 因为地址栏包含127.0.0.1");
+    if (visitLocation.includes("file:///") || visitLocation.includes("127.0.0.1") || visitLocation.includes("localhost")) {
+        console.log("不发送");
     } else {
         console.log("欢迎访问")
         const time = new Date().toLocaleString();
         let visitsNumber = parseInt(localStorageRead("visitsNumber", 0), 10);
         visitsNumber += 1;
         localStorage.setItem("visitsNumber", visitsNumber);
-        const UA = getVisiterUA();
+        const UA = getVisitorUA();
 
-        getVistrerIP().then((visiterIP) => {
+        getVisitorIP().then((visitorIP) => {
             yhSendMsg(
                 "68f6dfadd46c4c9c8eb18d926bab4d44", // 拿吧，反正是机器人token
                 "4624989",
                 "user",
                 "markdown",
-                `### 有人访问了你的主页! \n- 访问时间：${time}\n- 累计访问：${visitsNumber}次\n- 访问IP: ${visiterIP}\n- UserAgent: ${UA}`,
+                `### 有人访问了你的主页! \n- 访问时间：${time}\n- 累计访问：${visitsNumber}次\n- 访问IP: ${visitorIP}\n- UserAgent: ${UA}`,
             );
         });
     }
