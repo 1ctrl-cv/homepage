@@ -1,0 +1,6 @@
+# robots.txt
+User-agent: *
+Allow: /$
+Allow: /index.html
+Disallow: /
+Sitemap: https://b84f2246.top/sitemap.xml
